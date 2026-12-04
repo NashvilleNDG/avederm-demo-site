@@ -153,11 +153,11 @@ export default function Home() {
           <div className="hero-window">
             <div className="hero-photo">
               <Image
-                src="/images/hero-consult.jpg"
-                alt="A dermatologist gently examining a smiling patient's jawline in a bright, calm treatment room"
+                src="/images/hero-facial.jpg"
+                alt="A relaxed patient with eyes closed receiving an in-office facial skin treatment from a gloved provider"
                 fill
-                sizes="100vw"
-                quality={80}
+                sizes="(max-width: 900px) 100vw, 58vw"
+                quality={70}
                 preload
               />
             </div>

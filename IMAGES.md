@@ -39,10 +39,11 @@ focused on the face. Replace them with the same filenames if newer or higher-res
 
 ## Hero photo
 
-`hero-consult.jpg` (1672×941) is the hero image, supplied by the client on 2026-12-05. It shows a dermatologist examining a
-patient. The embroidered name on the doctor's coat ("Dr. Martinez, MD") was retouched out, because that is not one
-of this clinic's providers. The headline sits on the empty wall on the left. If you replace the photo, keep the empty
-space on the left, or adjust `.hero-copy` and `.hero-photo img` in `globals.css`.
+`hero-facial.jpg` (2000×1333) is the hero image: a relaxed patient with eyes closed receiving an in-office facial
+skin treatment from a gloved provider. It was supplied by the client on 2026-12-05.
+On desktop it sits on the right with the headline on the left; on phones it stacks above the text in a 4:3 frame.
+To swap it, keep the same filename and adjust `object-position` under `.hero-photo img` in `globals.css`
+(desktop, the 901–1180px tablet query and the ≤900px query) so the face stays in frame.
 
 ## Journal (blog) photos
 
