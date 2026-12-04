@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SITE, CHANNELS, FAQ } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+const sans = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0C0F",
-  colorScheme: "dark",
+  themeColor: "#FBF8F3",
+  colorScheme: "light",
 };
 
 const priced = CHANNELS.flatMap((c) =>
@@ -131,7 +131,8 @@ const jsonLd = {
       description:
         "Board-certified dermatologist and founder of Avenue Dermatology. Trained at Vanderbilt University and the University of Mississippi. Clinical interests include sun protection, skin cancer prevention and long-term skin health.",
       medicalSpecialty: "Dermatology",
-      url: `${SITE.url}/#observers`,
+      url: `${SITE.url}/#team`,
+      image: `${SITE.url}/images/team-neelam-patel.jpg`,
       address,
       parentOrganization: { "@id": `${SITE.url}/#clinic` },
     },
@@ -140,6 +141,7 @@ const jsonLd = {
       "@id": `${SITE.url}/#haylie-hendrickson`,
       name: "Haylie Hendrickson, PA-C",
       jobTitle: "Board-certified Physician Assistant",
+      image: `${SITE.url}/images/team-haylie-hendrickson.jpg`,
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University of Arizona" },
         { "@type": "CollegeOrUniversity", name: "University of Evansville" },
@@ -167,7 +169,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* hide scroll-reveal elements before first paint only when motion is allowed (GSAP reveals them) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){document.documentElement.classList.add('m-fallback')},4000)}",
+          }}
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

@@ -1,39 +1,37 @@
-# Avenue Dermatology: three concepts
+# Direction: "Daylight"
 
-## A. LOUPE (chosen)
-**Big idea:** The website *is* a dermatoscope. A dermatologist's real superpower is looking closer than anyone else, so the whole site is a calibrated optical instrument you hold.
+**Idea:** a calm, light-filled consultation room. Ivory walls, warm wood, late-morning sun, and a physician who has time
+for you. The site should feel like stepping into that room: bright, warm, trustworthy and human.
 
-- **Palette** (a dark exam room lit by a Wood's lamp; the UV lamp dermatologists actually use)
-  - Lamp-room black `#0B0C0F` is the canvas. Darkness is where an exam lamp reads truest.
-  - Lumen `#ECEEF2` is the text, cool and clinical, never cream.
-  - Wood's violet `#9C8CFF` is the instrument light, used for UI states, rules and the lens.
-  - Fluorescence `#D6FF3F` is what glows under the lamp. Used only for booking and the "finding."
-  - Signal coral `#FF7A59` is a rare second fluorescence, used for procedure markers.
-  - Graphite `#8D919B` is for secondary readouts.
-- **Type:** *Archivo* (variable width 62–125) plus *JetBrains Mono*. One grotesk family stretched from condensed to ultra-expanded gives display drama without the serif "luxury" template. Mono is the instrument's readout voice for prices, hours, coordinates and units.
-- **Signature wow:** a WebGL dermatoscope lens. A generative "skin topography" (dermatoglyphic ridges drawn as contour lines) fills the hero. Your cursor (or thumb) is a polarized lens: inside it the field magnifies 4× and switches to cross-polarized fluorescence, showing a hidden pigment-network layer. A mm reticle and live readouts (MAG, mode, x/y) travel with it.
-- **Information restructure**
-  - Services and pricing merge into **The Ledger**, a calibrated $0–$250 ruler. Every service is plotted as a reading on the scale, so transparent pricing is something you literally *see*.
-  - The visit becomes a **Protocol**: Observe, Assess, Explain, Follow (time, intention, education).
-  - The team becomes **Observers**, presented as calibration plates.
-  - Sun protection, Dr. Patel's focus, becomes **Overhead**: the real, live solar altitude above 1800 West End Ave, computed in your browser.
-  - Booking is a persistent fluorescent "instrument trigger" that never leaves the screen.
+## Visual system
 
-## B. STRATA
-**Big idea:** scrolling is a descent through the skin. The page is a vertical cross-section measured in microns, and each service lives at the depth where it acts.
+- **Palette:** ivory `#FBF8F3`, porcelain white, linen `#F2ECE3`, charcoal ink `#1F1C19`, warm stone text `#6B645B`,
+  champagne gold `#B8955F` for hairlines and icons, deeper gold `#8C6B3E` for gold text (AA on ivory), and espresso
+  `#2B2621` for the floating nav pill.
+- **Type:** Cormorant Garamond for headlines, with the second line of each heading in gold italic. Inter for everything
+  you read. Uppercase eyebrows with a gold hairline and an "01 /" counter.
+- **Shape:** 22–28px rounded images and cards, soft long shadows, generous whitespace.
 
-- **Palette:** Melanin `#16100E`, Hemoglobin `#C2362B`, Collagen `#F3F1F7`, Keratin `#E9C547`, the actual pigments of skin.
-- **Type:** *Bricolage Grotesque* plus *IBM Plex Mono*. Organic grotesk for a living tissue, mono for the depth gauge.
-- **Wow:** a pinned µm depth gauge and a cross-section that thickens and re-layers as you scroll (stratum corneum, then dermis, then follicle, then subcutis).
-- **Restructure:** cosmetic and acne care at the surface, procedures in the dermis, hair and scalp at the follicle; pricing appears as "core samples."
+## Motion
 
-## C. OVERHEAD
-**Big idea:** Nashville's sky is the interface. The site re-grades in real time from the true sun position over Midtown: indigo at night, white-hot at noon.
+- **Hero:** four photographs crossfade with a slow Ken Burns drift inside a rounded window. As you scroll, the window
+  opens to full-bleed. The headline rises line by line, CSS-only.
+- **Reveals:** headings rise out of line masks, images open from an inset rounded clip while settling from 1.2× to 1×,
+  copy fades up with a soft stagger, and figures count up.
+- **Pinned journey:** the image stage stays fixed while Consult, Assess, Treat and Follow up highlight in turn, with a gold
+  progress rail.
+- **Details:** an infinite italic marquee of services, magnetic gold buttons, underline links that redraw on hover, and
+  a tab counter ("01 / 05") that rolls when you switch areas of care.
 
-- **Palette:** dynamic, keyed to solar altitude. Night `#0B1026`, dawn `#FF8A5B`, zenith `#FFE94D`, UV `#6A3CFF`.
-- **Type:** *Unbounded* plus *Space Mono*.
-- **Wow:** a solar-arc navigation; your cursor casts a long shadow whose length matches the current sun angle.
-- **Restructure:** the day becomes the structure. Hours (8–4) are an arc, booking is "pick your hour," and services are grouped by what the sun does to skin.
+## Honesty rules this design keeps
 
-## Why A
-It is the boldest and also the most *honest*. A dermatoscope is the tool that defines dermatology, so the metaphor reinforces "diagnostic confidence" and "precision" instead of decorating them. The dark-lamp palette is dramatic without feeling like a nightclub, because everything is ruled, labeled and measured, which is what trust looks like in a clinic. B's best idea (depth) and C's best idea (the live sun) survive as supporting moments inside A.
+- Every number on the page comes from the clinic's own information: 2 providers, 21 listed services, the $225 new-patient
+  visit, and 8am–4pm hours. There are no ratings, awards or "years of experience."
+- Provider portraits are the clinic's real photos, never stock. Testimonials are marked placeholders. There are no before/after or
+  patient photos.
+- Every "Book" button goes to `https://avederm.janeapp.com`.
+
+## Earlier direction
+
+"Loupe" (dark, dermatoscope and WebGL) was the first build. The client asked for a brighter, warmer, more human site, so
+it was replaced. It is kept at git tag `dark-loupe`.

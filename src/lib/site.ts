@@ -27,15 +27,19 @@ export type Channel = {
   code: string;
   name: string;
   blurb: string;
+  image: string;
+  imageAlt: string;
   services: Service[];
 };
 
 export const CHANNELS: Channel[] = [
   {
     id: "medical",
+    image: "/images/sunscreen-hand.jpg",
+    imageAlt: "A hand smoothing a dab of cream onto the back of the other wrist",
     code: "MD",
     name: "Medical Dermatology",
-    blurb: "Careful assessment of the whole picture, not just the spot you came in for.",
+    blurb: "Comprehensive visits, focused problem visits and total body skin exams, with careful assessment of the whole picture.",
     services: [
       { name: "New patient comprehensive visit", price: 225, label: "$225" },
       { name: "Established patient visit", price: 175, label: "$175" },
@@ -45,9 +49,11 @@ export const CHANNELS: Channel[] = [
   },
   {
     id: "procedures",
+    image: "/images/journey-treat.jpg",
+    imageAlt: "A clinician in gloves performing an in-office skin procedure",
     code: "PR",
     name: "Procedures",
-    blurb: "In-office procedures, priced before anything begins.",
+    blurb: "Biopsies, cryotherapy, injections and minor lesion removal, performed in-office and priced before anything begins.",
     services: [
       { name: "Skin biopsy", price: 250, label: "$250" },
       { name: "Cryotherapy", price: 75, label: "$75", note: "1–3 lesions" },
@@ -59,9 +65,11 @@ export const CHANNELS: Channel[] = [
   },
   {
     id: "acne",
+    image: "/images/skin-natural-portrait.jpg",
+    imageAlt: "Portrait of a young woman with natural skin texture in warm light",
     code: "AC",
     name: "Acne Care",
-    blurb: "Acne care that follows you over months, not one prescription and goodbye.",
+    blurb: "Acne care that follows you over months, including hormonal acne and isotretinoin (Accutane) management.",
     services: [
       { name: "Acne consultation", price: 175, label: "$175" },
       { name: "Hormonal acne management", price: 175, label: "$175" },
@@ -71,9 +79,11 @@ export const CHANNELS: Channel[] = [
   },
   {
     id: "hair",
+    image: "/images/hair-braid.jpg",
+    imageAlt: "Close-up of a loose braid in soft daylight",
     code: "HS",
     name: "Hair & Scalp",
-    blurb: "Hair loss and scalp conditions, evaluated properly.",
+    blurb: "A proper evaluation of hair loss, and care for scalp conditions such as psoriasis, dermatitis and alopecia.",
     services: [
       { name: "Hair loss evaluation", price: 200, label: "$200" },
       { name: "Scalp conditions", price: 175, label: "$175", note: "psoriasis, dermatitis, alopecia" },
@@ -81,9 +91,11 @@ export const CHANNELS: Channel[] = [
   },
   {
     id: "cosmetic",
+    image: "/images/skincare-shelf.jpg",
+    imageAlt: "Medical-grade skincare bottles on an ivory shelf",
     code: "CP",
     name: "Cosmetic & Preventative",
-    blurb: "Restraint by default: care without excess or compromise.",
+    blurb: "Cosmetic and preventative care with restraint, without excess or compromise.",
     services: [
       { name: "Cosmetic consultation", price: 150, label: "$150" },
       { name: "Neurotoxin (Botox / Dysport)", price: null, label: "per unit" },
