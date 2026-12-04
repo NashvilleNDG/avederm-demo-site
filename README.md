@@ -34,16 +34,24 @@ Or from the CLI: `npx vercel` (preview), then `npx vercel --prod`.
 | Pinned "Consult → Assess → Treat → Follow up" | `src/components/Journey.tsx` |
 | Live sun-height card | `src/components/SunToday.tsx` |
 | Click-to-load Google map | `src/components/MapFacade.tsx` |
-| Metadata and MedicalClinic/Physician/FAQ JSON-LD | `src/app/layout.tsx` |
+| Metadata and MedicalClinic/Physician JSON-LD (FAQ schema is on the home page) | `src/app/layout.tsx` |
+| The Journal (blog) posts | `src/lib/posts.ts` (pages: `src/app/blog/`) |
 | Share image (generated at build) | `src/app/opengraph-image.tsx` |
 | Photo list, sources and how to replace | [IMAGES.md](IMAGES.md) |
+
+## The Journal (blog)
+
+Posts live in `src/lib/posts.ts` as plain data: title, italic second line, summary, date, reading time, hero image
+and a list of content blocks (`p`, `h`, `list`, `img`, `quote`, `note`). To add a post, append an object to `POSTS`
+with a new `slug` and put its photos in `public/images/blog/`. The index page, the article page, the sitemap and the
+BlogPosting schema all pick it up automatically. Clinic facts in a post (prices, hours, booking) must match
+`src/lib/site.ts`. The newest post should go first in `POSTS`, since the first one is featured on `/blog`.
 
 ## Before launch
 
 - **Provider portraits:** real portraits are in place. Higher-resolution versions (1400px+) would look sharper on retina screens.
 - **Photography:** everything else is Unsplash placeholder stock. Swap files in `public/images/` using the same names.
-- **Patient stories:** the three cards are clearly marked PLACEHOLDER. Replace only with genuine reviews shared with
-  permission, or remove the section (`.words-sec` in `page.tsx`).
+- **Patient stories:** the three testimonials are **sample text for the demo** (marked in `WORDS` in `src/app/page.tsx`, with a small "Sample testimonials" note under them). Replace them with genuine reviews shared with permission, and remove the note, before launch.
 - **Coordinates:** `SITE.lat/lng` are approximate for 1800 West End Ave. Confirm them; they drive the sun card and the
   `geo` schema.
 

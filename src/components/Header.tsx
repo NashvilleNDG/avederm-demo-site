@@ -1,28 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
+import { EmailLink, InstagramLink, PhoneLink } from "@/components/Icons";
 
 const NAV = [
+  ["Home", "/"],
   ["Care", "#care"],
   ["Pricing", "#services"],
   ["Your visit", "#journey"],
   ["Team", "#team"],
+  ["Journal", "/blog"],
   ["Visit us", "#visit"],
 ] as const;
 
-export function Monogram({ className = "" }: { className?: string }) {
+/** The clinic's wordmark. `tone` picks the light version (on dark) or the ink version (on light). */
+export function Logo({ tone = "ivory", className = "" }: { tone?: "ivory" | "ink"; className?: string }) {
   return (
-    <svg className={`monogram ${className}`} viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="19" />
-      <text x="20" y="27" textAnchor="middle">
-        A
-      </text>
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={`logo ${className}`}
+      src={`/images/logo-${tone}.png`}
+      width={900}
+      height={280}
+      alt="Avenue Dermatology"
+      decoding="async"
+    />
   );
 }
 
 export default function Header() {
+  const pathname = usePathname();
+  const home = pathname === "/";
+  // section anchors live on the home page; elsewhere they link back to it
+  const to = (href: string) => {
+    if (href === "/") return home ? "#top" : "/";
+    return href.startsWith("#") && !home ? `/${href}` : href;
+  };
+  const current = (href: string) =>
+    (href === "/" && home) || (href === "/blog" && pathname.startsWith("/blog")) ? "page" : undefined;
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -53,17 +70,18 @@ export default function Header() {
   return (
     <header className={`nav${hidden && !open ? " is-hidden" : ""}${solid ? " is-solid" : ""}${open ? " is-open" : ""}`}>
       <div className="nav-pill">
-        <a className="nav-brand" href="#top" onClick={() => setOpen(false)}>
-          <Monogram />
-          <span>
-            Avenue <em>Dermatology</em>
-          </span>
+        <a className="nav-brand" href={home ? "#top" : "/"} onClick={() => setOpen(false)}>
+          <Logo />
         </a>
         <nav aria-label="Primary" className="nav-links">
           <ul>
             {NAV.map(([label, href]) => (
               <li key={href}>
-                <a className="ulink ulink--light" href={href}>
+                <a
+                  className="ulink ulink--light"
+                  href={to(href)}
+                  aria-current={current(href)}
+                >
                   {label}
                 </a>
               </li>
@@ -94,8 +112,7 @@ export default function Header() {
         <ul>
           {NAV.map(([label, href], i) => (
             <li key={href} style={{ ["--i" as string]: i }}>
-              <a href={href} onClick={() => setOpen(false)}>
-                <span className="sheet-n">0{i + 1}</span>
+              <a href={to(href)} aria-current={current(href)} onClick={() => setOpen(false)}>
                 {label}
               </a>
             </li>
@@ -112,9 +129,11 @@ export default function Header() {
             <br />
             Sat–Sun by appointment
           </p>
-          <a className="ulink" href={`mailto:${SITE.email}`}>
-            {SITE.email}
-          </a>
+          <div className="contact-links">
+            <PhoneLink />
+            <EmailLink />
+            <InstagramLink />
+          </div>
         </div>
         <a className="btn btn--gold sheet-book" href={SITE.booking} target="_blank" rel="noopener">
           <span>Book a visit</span>

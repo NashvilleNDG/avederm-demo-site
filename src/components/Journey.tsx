@@ -58,7 +58,6 @@ export default function Journey() {
             </div>
           ))}
           <div className="jr-badge">
-            <span>{String(active + 1).padStart(2, "0")}</span>
             <span className="jr-badge-k">{STEPS[active].k}</span>
           </div>
         </div>
@@ -81,7 +80,6 @@ export default function Journey() {
             <div className="jr-mobile-img">
               <Image src={s.img} alt={s.alt} fill sizes="100vw" quality={70} />
             </div>
-            <p className="jr-n">Step {String(i + 1).padStart(2, "0")}</p>
             <h3>{s.k}</h3>
             <p className="jr-t">{s.t}</p>
           </li>

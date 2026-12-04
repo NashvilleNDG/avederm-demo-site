@@ -4,6 +4,8 @@ export const SITE = {
   url: "https://avederm.co",
   booking: "https://avederm.janeapp.com",
   email: "info@avederm.co",
+  phone: "(629) 888-2575",
+  phoneE164: "+16298882575",
   instagram: "https://www.instagram.com/avedermnashville",
   instagramHandle: "@avedermnashville",
   street: "1800 West End Ave, Suite 300",
@@ -121,7 +123,7 @@ export const FAQ = [
   },
   {
     q: "How do I book an appointment?",
-    a: "All appointments are booked online through our booking page at avederm.janeapp.com. There is no phone line. For questions, email info@avederm.co.",
+    a: "Appointments are booked online through our booking page at avederm.janeapp.com. For questions, call (629) 888-2575 or email info@avederm.co.",
   },
   {
     q: "What are your hours?",

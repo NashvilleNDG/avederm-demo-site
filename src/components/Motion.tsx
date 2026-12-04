@@ -146,7 +146,8 @@ export default function Motion() {
               "--inset": "0px",
               "--radius": "0px",
               ease: "none",
-              scrollTrigger: { trigger: win, start: "top 70%", end: "top top", scrub: 0.6 },
+              // the hero sits at the top of the page: open it over the first part of the scroll
+              scrollTrigger: { trigger: win, start: 0, end: () => window.innerHeight * 0.55, scrub: 0.6 },
             },
           );
         }

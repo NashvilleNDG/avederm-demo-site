@@ -41,3 +41,17 @@ focused on the face. Replace them with the same filenames if newer or higher-res
 
 Hero slides 2–4 have empty `alt` because they are decorative repeats of the first. If you replace them with
 meaningful photos, add alt text in `HERO` in `src/app/page.tsx`.
+
+## Journal (blog) photos
+
+All in `public/images/blog/`, from Unsplash (free under the Unsplash License). Illustrative only.
+
+| File | Where it appears | Source |
+|---|---|---|
+| `coffee-sunlight.jpg` | "Your skin, by the letters" hero and card | https://images.unsplash.com/photo-1551727609-1f89c019b5ca |
+| `reading-window-light.jpg` | "Your skin, by the letters" inline | https://images.unsplash.com/photo-1728931710024-c015ea8f4414 |
+| `sunhat-poolside.jpg` | "Sunscreen you'll actually wear" hero and card | https://images.unsplash.com/photo-1590072453883-aab5a110483e |
+| `sunscreen-in-hand.jpg` | "Sunscreen you'll actually wear" inline | https://images.unsplash.com/photo-1594055103006-7871176f1a7e |
+| `striped-awning-shade.jpg` | "Sunscreen you'll actually wear" inline (wide) | https://images.unsplash.com/photo-1668934807762-6316c2773b39 |
+| `window-desk-calm.jpg` | "No surprises" hero and card | https://images.unsplash.com/photo-1609178072967-d4279d8babf8 |
+| `reading-armchair.jpg` | "No surprises" inline (wide) | https://images.unsplash.com/photo-1713553634085-d2e05b942ae2 |

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { SITE, CHANNELS, FAQ } from "@/lib/site";
+import { SITE, CHANNELS } from "@/lib/site";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -94,6 +94,7 @@ const jsonLd = {
       alternateName: SITE.short,
       url: SITE.url,
       email: SITE.email,
+      telephone: "+1-629-888-2575",
       slogan: "Thoughtful skin health, practiced with precision.",
       description,
       medicalSpecialty: "Dermatology",
@@ -147,15 +148,6 @@ const jsonLd = {
         { "@type": "CollegeOrUniversity", name: "University of Evansville" },
       ],
       worksFor: { "@id": `${SITE.url}/#clinic` },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE.url}/#faq`,
-      mainEntity: FAQ.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
     },
     {
       "@type": "WebSite",

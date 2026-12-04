@@ -1,10 +1,12 @@
 import Image from "next/image";
-import Header, { Monogram } from "@/components/Header";
+import Header from "@/components/Header";
 import Motion from "@/components/Motion";
 import Services from "@/components/Services";
 import Journey from "@/components/Journey";
 import SunToday from "@/components/SunToday";
 import MapFacade from "@/components/MapFacade";
+import Footer from "@/components/Footer";
+import { EmailLink, InstagramLink, PhoneLink } from "@/components/Icons";
 import { FAQ, SITE } from "@/lib/site";
 
 const Arrow = () => (
@@ -22,10 +24,10 @@ function Book({ label = "Book a visit", variant = "gold", magnetic = true }: { l
   );
 }
 
-function Eyebrow({ n, children }: { n?: string; children: React.ReactNode }) {
+function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="eyebrow" data-reveal="fade">
-      {n && <span className="eyebrow-n">{n} /</span>} {children}
+      {children}
     </p>
   );
 }
@@ -104,9 +106,47 @@ const MARQUEE = [
   "Medical-grade skincare",
 ];
 
+// DEMO sample testimonials: replace with genuine patient reviews (shared with permission) before launch
+const WORDS = [
+  {
+    quote:
+      "I knew the price before I booked, and nothing changed when I got there. Dr. Patel took her time, checked every spot I was worried about and explained exactly what she saw.",
+    by: "Rachel M.",
+    note: "Total body skin exam",
+  },
+  {
+    quote:
+      "I've struggled with breakouts for years. Haylie listened, built a plan that fits my routine, and followed up to see how it was going. It never felt rushed.",
+    by: "Jordan T.",
+    note: "Acne care",
+  },
+  {
+    quote:
+      "Booking online took two minutes and I was seen right on time. Calm office, clear answers and no surprise bill afterwards. It's how a doctor's visit should feel.",
+    by: "Priya S.",
+    note: "New patient visit",
+  },
+];
+
+// FAQ schema lives on the home page only, where the FAQ is actually shown
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${SITE.url}/#faq`,
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -116,32 +156,6 @@ export default function Home() {
       <main id="main">
         {/* ═════════ HERO ═════════ */}
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">
-              <span className="dot" /> Avenue Dermatology · Midtown Nashville
-            </p>
-            <h1 id="hero-title" className="display hero-title">
-              <span className="hl">
-                <span>Thoughtful skin health,</span>
-              </span>{" "}
-              <span className="hl">
-                <em>practiced with precision.</em>
-              </span>
-            </h1>
-            <div className="hero-row">
-              <p className="hero-lede">
-                Physician-led, direct-pay dermatology near Vanderbilt and The Gulch. Unhurried visits, careful assessment
-                and care you understand, without excess or compromise.
-              </p>
-              <div className="hero-ctas">
-                <Book />
-                <a className="ulink ulink--arrow" href="#services">
-                  See transparent pricing <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
           <div className="hero-window">
             <div className="hero-slides">
               {HERO.map((h, i) => (
@@ -150,19 +164,37 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="hero-card">
-              <p className="hero-card-k">Open</p>
-              <p>
-                Mon–Fri · 8am–4pm
-                <br />
-                <span>Weekends by appointment</span>
-              </p>
-            </div>
+            <div className="hero-scrim" aria-hidden="true" />
             <ul className="hero-chips" aria-label="At a glance">
               <li>Physician-led</li>
               <li>Direct-pay</li>
               <li>Every price listed</li>
             </ul>
+            <div className="hero-copy">
+              <p className="eyebrow eyebrow--light hero-eyebrow">
+                <span className="dot" /> Avenue Dermatology · Midtown Nashville
+              </p>
+              <h1 id="hero-title" className="display hero-title">
+                <span className="hl">
+                  <span>Thoughtful skin health,</span>
+                </span>{" "}
+                <span className="hl">
+                  <em>practiced with precision.</em>
+                </span>
+              </h1>
+              <div className="hero-row">
+                <p className="hero-lede">
+                  Physician-led, direct-pay dermatology near Vanderbilt and The Gulch. Unhurried visits, careful
+                  assessment and care you understand, without excess or compromise.
+                </p>
+                <div className="hero-ctas">
+                  <Book />
+                  <a className="ulink ulink--arrow hero-link" href="#services">
+                    See transparent pricing <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -219,7 +251,7 @@ export default function Home() {
               <Image src="/images/clinic-waiting-chairs.jpg" alt="Warm wooden chairs in a bright, quiet waiting area" fill sizes="(max-width: 900px) 100vw, 45vw" quality={70} />
             </div>
             <div className="philo-copy">
-              <Eyebrow n="01">An introduction</Eyebrow>
+              <Eyebrow>An introduction</Eyebrow>
               <h2 id="philo-title" className="display h2" data-reveal="lines">
                 Medicine with time. <em>Care with intention.</em>
               </h2>
@@ -274,7 +306,7 @@ export default function Home() {
         {/* ═════════ 02 CONCERNS (BENTO) ═════════ */}
         <section className="sec bento-sec" aria-labelledby="bento-title">
           <div className="sec-head sec-head--center">
-            <Eyebrow n="02">What brings you in</Eyebrow>
+            <Eyebrow>What brings you in</Eyebrow>
             <h2 id="bento-title" className="display h2" data-reveal="lines">
               What would you <em>love to change?</em>
             </h2>
@@ -357,7 +389,7 @@ export default function Home() {
         <section className="sec svc-sec" id="services" aria-labelledby="svc-title">
           <div className="sec-head sec-head--split">
             <div>
-              <Eyebrow n="03">Care &amp; pricing</Eyebrow>
+              <Eyebrow>Care &amp; pricing</Eyebrow>
               <h2 id="svc-title" className="display h2" data-reveal="lines">
                 Clear care. <em>Clear pricing.</em>
               </h2>
@@ -375,7 +407,7 @@ export default function Home() {
         {/* ═════════ 04 JOURNEY (PINNED) ═════════ */}
         <section className="sec jr-sec" id="journey" aria-labelledby="jr-title">
           <div className="sec-head">
-            <Eyebrow n="04">Your visit</Eyebrow>
+            <Eyebrow>Your visit</Eyebrow>
             <h2 id="jr-title" className="display h2" data-reveal="lines">
               Four steps, <em>never rushed.</em>
             </h2>
@@ -387,7 +419,7 @@ export default function Home() {
         <section className="sec team-sec" id="team" aria-labelledby="team-title">
           <div className="sec-head sec-head--split">
             <div>
-              <Eyebrow n="05">Your care team</Eyebrow>
+              <Eyebrow>Your care team</Eyebrow>
               <h2 id="team-title" className="display h2" data-reveal="lines">
                 Two providers. <em>One standard of care.</em>
               </h2>
@@ -473,7 +505,7 @@ export default function Home() {
               </div>
             </div>
             <div className="sun-copy">
-              <Eyebrow n="06">Prevention</Eyebrow>
+              <Eyebrow>Prevention</Eyebrow>
               <h2 id="sun-title" className="display h2" data-reveal="lines">
                 Enjoy the sun. <em>Respect it, too.</em>
               </h2>
@@ -494,35 +526,38 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ═════════ 07 WORDS (PLACEHOLDER) ═════════ */}
+        {/* ═════════ 07 WORDS ═════════ */}
         <section className="sec words-sec" aria-labelledby="words-title">
           <div className="sec-head sec-head--center">
-            <Eyebrow n="07">Patient stories</Eyebrow>
+            <Eyebrow>Patient stories</Eyebrow>
             <h2 id="words-title" className="display h2" data-reveal="lines">
               In their <em>own words.</em>
             </h2>
-            <p className="placeholder-flag" data-reveal="fade">
-              Placeholder · real patient reviews will appear here once collected with permission
-            </p>
           </div>
           <ul className="words" data-reveal="fade" data-stagger>
-            {[1, 2, 3].map((n) => (
-              <li key={n} className="word-card">
+            {WORDS.map((w) => (
+              <li key={w.by} className="word-card">
                 <span className="word-q" aria-hidden="true">
                   “
                 </span>
-                <p>Placeholder for a real patient review. Replace this text with a genuine quote, shared with permission.</p>
-                <p className="word-by">Patient name or initials · Placeholder</p>
+                <blockquote>
+                  <p>{w.quote}</p>
+                </blockquote>
+                <p className="word-by">
+                  {w.by} <span>· {w.note}</span>
+                </p>
               </li>
             ))}
           </ul>
+          {/* DEMO: sample testimonials. Replace with genuine reviews, shared with permission, before launch. */}
+          <p className="words-note">Sample testimonials for this preview</p>
         </section>
 
         {/* ═════════ 08 FAQ ═════════ */}
         <section className="sec faq-sec" id="faq" aria-labelledby="faq-title">
           <div className="faq-grid">
             <div className="faq-head">
-              <Eyebrow n="08">Questions</Eyebrow>
+              <Eyebrow>Questions</Eyebrow>
               <h2 id="faq-title" className="display h2" data-reveal="lines">
                 Good <em>questions.</em>
               </h2>
@@ -553,7 +588,7 @@ export default function Home() {
         {/* ═════════ 09 VISIT ═════════ */}
         <section className="sec visit-sec" id="visit" aria-labelledby="visit-title">
           <div className="sec-head">
-            <Eyebrow n="09">Visit us</Eyebrow>
+            <Eyebrow>Visit us</Eyebrow>
             <h2 id="visit-title" className="display h2" data-reveal="lines">
               Find us in <em>Midtown.</em>
             </h2>
@@ -588,16 +623,12 @@ export default function Home() {
               </div>
               <div className="vi">
                 <h3>Contact</h3>
-                <p>
-                  <a className="ulink" href={`mailto:${SITE.email}`}>
-                    {SITE.email}
-                  </a>
-                  <br />
-                  <a className="ulink" href={SITE.instagram} target="_blank" rel="noopener">
-                    Instagram {SITE.instagramHandle}
-                  </a>
-                </p>
-                <p className="muted">We don’t have a phone line. Book online, or email us with questions.</p>
+                <div className="contact-links">
+                  <PhoneLink />
+                  <EmailLink />
+                  <InstagramLink />
+                </div>
+                <p className="muted">Book online any time, or call or email us with questions.</p>
               </div>
               <div>
                 <Book label="Book online" />
@@ -622,65 +653,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="foot-top">
-          <div className="foot-brand">
-            <Monogram className="monogram--lg" />
-            <p className="display foot-word">
-              Avenue <em>Dermatology</em>
-            </p>
-            <p className="foot-tag">Thoughtful skin health, practiced with precision.</p>
-          </div>
-          <div className="foot-cols">
-            <div>
-              <h3>Visit</h3>
-              <p>
-                1800 West End Ave, Suite 300
-                <br />
-                Nashville, TN 37203
-              </p>
-            </div>
-            <div>
-              <h3>Hours</h3>
-              <p>
-                Mon–Fri 8am–4pm
-                <br />
-                Sat–Sun by appointment
-              </p>
-            </div>
-            <div>
-              <h3>Contact</h3>
-              <p>
-                <a className="ulink" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
-                <br />
-                <a className="ulink" href={SITE.instagram} target="_blank" rel="noopener">
-                  {SITE.instagramHandle}
-                </a>
-              </p>
-            </div>
-            <div>
-              <h3>Explore</h3>
-              <p className="foot-links">
-                <a className="ulink" href="#services">
-                  Care &amp; pricing
-                </a>
-                <a className="ulink" href="#team">
-                  Care team
-                </a>
-                <a className="ulink" href="#faq">
-                  FAQ
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="foot-bottom">
-          <p>© 2026 Avenue Dermatology · Physician-led, direct-pay dermatology in Nashville, TN</p>
-          <p>Information on this site is general and not a substitute for an individual medical evaluation. Photography is illustrative.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

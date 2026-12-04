@@ -41,12 +41,6 @@ export default function Services() {
   return (
     <div className="svc">
       <div className="svc-side">
-        <p className="svc-counter" aria-hidden="true">
-          <span key={active} className="svc-counter-n">
-            {String(active + 1).padStart(2, "0")}
-          </span>
-          <span className="svc-counter-of">/ {String(CHANNELS.length).padStart(2, "0")}</span>
-        </p>
         <div className="svc-tabs" role="tablist" aria-label="Areas of care" aria-orientation="vertical" onKeyDown={onKey}>
           {CHANNELS.map((c, i) => (
             <button
