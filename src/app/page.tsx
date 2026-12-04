@@ -6,7 +6,7 @@ import Journey from "@/components/Journey";
 import SunToday from "@/components/SunToday";
 import MapFacade from "@/components/MapFacade";
 import Footer from "@/components/Footer";
-import { EmailLink, InstagramLink, PhoneLink } from "@/components/Icons";
+import { EmailLink, PhoneLink, SocialLinks } from "@/components/Icons";
 import { FAQ, SITE } from "@/lib/site";
 
 const Arrow = () => (
@@ -32,12 +32,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-const HERO = [
-  { src: "/images/skin-morning-light.jpg", alt: "A woman with eyes closed, her face lit by warm morning sunlight" },
-  { src: "/images/skincare-ivory.jpg", alt: "" },
-  { src: "/images/skin-portrait-bright.jpg", alt: "" },
-  { src: "/images/clinic-lounge.jpg", alt: "" },
-];
 
 const CARE = [
   {
@@ -157,21 +151,18 @@ export default function Home() {
         {/* ═════════ HERO ═════════ */}
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-window">
-            <div className="hero-slides">
-              {HERO.map((h, i) => (
-                <div className="hero-slide" key={h.src} style={{ ["--i" as string]: i }}>
-                  <Image src={h.src} alt={h.alt} fill sizes="100vw" quality={70} preload={i === 0} loading={i === 0 ? "eager" : "lazy"} />
-                </div>
-              ))}
+            <div className="hero-photo">
+              <Image
+                src="/images/hero-consult.jpg"
+                alt="A dermatologist gently examining a smiling patient's jawline in a bright, calm treatment room"
+                fill
+                sizes="100vw"
+                quality={80}
+                preload
+              />
             </div>
-            <div className="hero-scrim" aria-hidden="true" />
-            <ul className="hero-chips" aria-label="At a glance">
-              <li>Physician-led</li>
-              <li>Direct-pay</li>
-              <li>Every price listed</li>
-            </ul>
             <div className="hero-copy">
-              <p className="eyebrow eyebrow--light hero-eyebrow">
+              <p className="eyebrow hero-eyebrow">
                 <span className="dot" /> Avenue Dermatology · Midtown Nashville
               </p>
               <h1 id="hero-title" className="display hero-title">
@@ -182,18 +173,21 @@ export default function Home() {
                   <em>practiced with precision.</em>
                 </span>
               </h1>
-              <div className="hero-row">
-                <p className="hero-lede">
-                  Physician-led, direct-pay dermatology near Vanderbilt and The Gulch. Unhurried visits, careful
-                  assessment and care you understand, without excess or compromise.
-                </p>
-                <div className="hero-ctas">
-                  <Book />
-                  <a className="ulink ulink--arrow hero-link" href="#services">
-                    See transparent pricing <span aria-hidden="true">→</span>
-                  </a>
-                </div>
+              <p className="hero-lede">
+                Physician-led, direct-pay dermatology near Vanderbilt and The Gulch. Unhurried visits, careful assessment
+                and care you understand, without excess or compromise.
+              </p>
+              <div className="hero-ctas">
+                <Book />
+                <a className="ulink ulink--arrow hero-link" href="#services">
+                  See transparent pricing <span aria-hidden="true">→</span>
+                </a>
               </div>
+              <ul className="hero-chips" aria-label="At a glance">
+                <li>Physician-led</li>
+                <li>Direct-pay</li>
+                <li>Every price listed</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -626,7 +620,7 @@ export default function Home() {
                 <div className="contact-links">
                   <PhoneLink />
                   <EmailLink />
-                  <InstagramLink />
+                  <SocialLinks uid="visit" />
                 </div>
                 <p className="muted">Book online any time, or call or email us with questions.</p>
               </div>

@@ -22,10 +22,8 @@ focused on the face. Replace them with the same filenames if newer or higher-res
 
 | File | Where it appears | Intended real shot | Source |
 |---|---|---|---|
-| `skin-morning-light.jpg` | Hero slide 1 (LCP image), OG share image | Natural-light portrait, calm, healthy skin | https://images.unsplash.com/photo-1581182800629-7d90925ad072 |
-| `skincare-ivory.jpg` | Hero slide 2 | Clinic product shelf or treatment room detail | https://unsplash.com/photos/a-white-table-with-a-bunch-of-bottles-and-a-plant-AZol9zvOBQI |
-| `skin-portrait-bright.jpg` | Hero slide 3, bento "skincare" card | Bright portrait, skincare moment | https://images.unsplash.com/photo-1728727217834-b190862837a3 |
-| `clinic-lounge.jpg` | Hero slide 4, map facade | The real waiting room at Suite 300 | https://images.unsplash.com/photo-1608551280907-65fa0ba6096d |
+| `skin-morning-light.jpg` | Share (OG) image | Natural-light portrait, calm, healthy skin | https://images.unsplash.com/photo-1581182800629-7d90925ad072 |
+| `clinic-lounge.jpg` | Map facade | The real waiting room at Suite 300 | https://images.unsplash.com/photo-1608551280907-65fa0ba6096d |
 | `clinic-waiting-chairs.jpg` | Philosophy ("An introduction") | Office interior or Dr. Patel at work | https://images.unsplash.com/photo-1700561446134-c7d754fea15d |
 | `skin-check-magnifier.jpg` | Bento "changing mole" card, journey step 2 | Dermatoscope skin exam (no identifiable patient) | https://unsplash.com/photos/a-close-up-of-a-person-looking-through-a-magnifying-glass-PNdOpC-6q-I |
 | `skin-natural-portrait.jpg` | Bento "acne" card, Acne tab | Natural skin-texture portrait | https://images.unsplash.com/photo-1787145124769-d89bd840bfcc |
@@ -39,8 +37,12 @@ focused on the face. Replace them with the same filenames if newer or higher-res
 | `sun-dappled-wall.jpg` | Sun-safety section (parallax) | Warm sunlight texture | https://images.unsplash.com/photo-1649367879032-8903d3c886cd |
 | `window-light-plant.jpg` | Final call to action | Golden window light, calm | https://images.unsplash.com/photo-1516009674556-7eafcc30b75b |
 
-Hero slides 2–4 have empty `alt` because they are decorative repeats of the first. If you replace them with
-meaningful photos, add alt text in `HERO` in `src/app/page.tsx`.
+## Hero photo
+
+`hero-consult.jpg` (1672×941) is the hero image, supplied by the client on 2026-12-05. It shows a dermatologist examining a
+patient. The embroidered name on the doctor's coat ("Dr. Martinez, MD") was retouched out, because that is not one
+of this clinic's providers. The headline sits on the empty wall on the left. If you replace the photo, keep the empty
+space on the left, or adjust `.hero-copy` and `.hero-photo img` in `globals.css`.
 
 ## Journal (blog) photos
 

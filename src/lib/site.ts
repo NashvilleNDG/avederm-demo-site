@@ -8,6 +8,10 @@ export const SITE = {
   phoneE164: "+16298882575",
   instagram: "https://www.instagram.com/avedermnashville",
   instagramHandle: "@avedermnashville",
+  // TODO: replace with the clinic's real profile URLs (these point to each platform's home page for now)
+  facebook: "https://www.facebook.com/",
+  youtube: "https://www.youtube.com/",
+  tiktok: "https://www.tiktok.com/",
   street: "1800 West End Ave, Suite 300",
   city: "Nashville",
   region: "TN",

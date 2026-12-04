@@ -1,5 +1,5 @@
 import { Logo } from "@/components/Header";
-import { EmailLink, InstagramLink, PhoneLink } from "@/components/Icons";
+import { EmailLink, PhoneLink, SocialLinks } from "@/components/Icons";
 
 /** Site footer. On pages other than the home page, section links point back to "/#…". */
 export default function Footer({ home = true }: { home?: boolean }) {
@@ -33,7 +33,7 @@ export default function Footer({ home = true }: { home?: boolean }) {
             <div className="contact-links contact-links--sm">
               <PhoneLink />
               <EmailLink />
-              <InstagramLink />
+              <SocialLinks uid="foot" />
             </div>
           </div>
           <div>

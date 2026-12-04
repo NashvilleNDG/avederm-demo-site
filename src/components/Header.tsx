@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
-import { EmailLink, InstagramLink, PhoneLink } from "@/components/Icons";
+import { EmailLink, PhoneLink, SocialLinks } from "@/components/Icons";
 
 const NAV = [
   ["Home", "/"],
@@ -132,7 +132,7 @@ export default function Header() {
           <div className="contact-links">
             <PhoneLink />
             <EmailLink />
-            <InstagramLink />
+            <SocialLinks uid="menu" />
           </div>
         </div>
         <a className="btn btn--gold sheet-book" href={SITE.booking} target="_blank" rel="noopener">

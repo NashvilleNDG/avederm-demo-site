@@ -49,6 +49,8 @@ BlogPosting schema all pick it up automatically. Clinic facts in a post (prices,
 
 ## Before launch
 
+- **Social links:** Facebook, YouTube and TikTok currently point to each platform's home page. Put the real profile URLs in `SITE.facebook`, `SITE.youtube` and `SITE.tiktok` in `src/lib/site.ts` (and add them to `sameAs` in `src/app/layout.tsx`).
+
 - **Provider portraits:** real portraits are in place. Higher-resolution versions (1400px+) would look sharper on retina screens.
 - **Photography:** everything else is Unsplash placeholder stock. Swap files in `public/images/` using the same names.
 - **Patient stories:** the three testimonials are **sample text for the demo** (marked in `WORDS` in `src/app/page.tsx`, with a small "Sample testimonials" note under them). Replace them with genuine reviews shared with permission, and remove the note, before launch.
