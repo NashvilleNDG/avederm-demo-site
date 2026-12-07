@@ -20,7 +20,7 @@ const sans = Inter({
 
 const title = "Avenue Dermatology | Direct-Pay Dermatologist in Nashville, TN";
 const description =
-  "Physician-led, direct-pay dermatology in Midtown Nashville. Skin exams, skin cancer prevention, acne, hair loss, procedures and cosmetic care, with every price listed. Book online.";
+  "Physician-led, direct-pay dermatology in Midtown Nashville. Explore skin exams, acne care, hair loss, procedures, cosmetic care and pricing. Book online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -68,6 +68,7 @@ const priced = CHANNELS.flatMap((c) =>
             "@type": "PriceSpecification",
             price: s.price,
             priceCurrency: "USD",
+            ...(s.label.endsWith("per unit") ? { unitText: "unit" } : {}),
             ...(s.label.startsWith("from") ? { minPrice: s.price } : {}),
           },
         }
@@ -111,7 +112,6 @@ const jsonLd = {
         },
       ],
       currenciesAccepted: "USD",
-      priceRange: "$75–$250",
       sameAs: [SITE.instagram],
       potentialAction: {
         "@type": "ReserveAction",

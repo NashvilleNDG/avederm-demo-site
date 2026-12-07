@@ -3,6 +3,8 @@
  * General education only. Clinic facts (prices, hours, booking) must match src/lib/site.ts.
  */
 
+import { MEDICAL_VISITS, serviceLabel } from "./site";
+
 export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
@@ -88,7 +90,7 @@ export const POSTS: Post[] = [
       { t: "h", text: "When to book a visit" },
       {
         t: "p",
-        text: "Book an appointment if you notice a new spot that looks unusual, any spot that is changing, or a sore that does not heal. If you would simply like a thorough baseline, a total body skin exam is a calm, head-to-toe check with a board-certified provider. At Avenue Dermatology it is $175, and the price is listed before you book.",
+        text: `Book an appointment if you notice a new spot that looks unusual, any spot that is changing, or a sore that does not heal. If you would simply like a thorough baseline, a total body skin exam is a calm, head-to-toe check with a board-certified provider. Avenue Dermatology lists it at ${serviceLabel("Total body skin exam")}.`,
       },
       {
         t: "note",
@@ -198,12 +200,7 @@ export const POSTS: Post[] = [
       },
       {
         t: "list",
-        items: [
-          { k: "$225", text: "New patient comprehensive visit" },
-          { k: "$175", text: "Established patient visit" },
-          { k: "$150", text: "Focused problem visit" },
-          { k: "$175", text: "Total body skin exam" },
-        ],
+        items: MEDICAL_VISITS.map((service) => ({ k: service.label, text: service.name })),
       },
       {
         t: "p",

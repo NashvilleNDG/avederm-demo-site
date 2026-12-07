@@ -49,6 +49,8 @@ BlogPosting schema all pick it up automatically. Clinic facts in a post (prices,
 
 ## Before launch
 
+- **Pricing:** Use the public [Jane booking catalog](https://avederm.janeapp.com) when updating service fees in `src/lib/site.ts`. For services without a verified public fee, use “Call to confirm.”
+
 - **Social links:** Facebook, YouTube and TikTok currently point to each platform's home page. Put the real profile URLs in `SITE.facebook`, `SITE.youtube` and `SITE.tiktok` in `src/lib/site.ts` (and add them to `sameAs` in `src/app/layout.tsx`).
 
 - **Provider portraits:** real portraits are in place. Higher-resolution versions (1400px+) would look sharper on retina screens.

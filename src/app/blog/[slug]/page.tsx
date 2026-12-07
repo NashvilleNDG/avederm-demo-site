@@ -166,7 +166,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <p className="display">
               Questions about <em>your skin?</em>
             </p>
-            <p>Book online any time. Every price is listed before you book.</p>
+            <p>Book online any time or call the clinic to confirm a fee.</p>
             <a className="btn btn--gold" href={SITE.booking} target="_blank" rel="noopener" data-magnetic>
               <span>Book a visit</span>
               <span className="btn-arrow" aria-hidden="true">

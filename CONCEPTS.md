@@ -25,8 +25,7 @@ for you. The site should feel like stepping into that room: bright, warm, trustw
 
 ## Honesty rules this design keeps
 
-- Every number on the page comes from the clinic's own information: 2 providers, 21 listed services, the $225 new-patient
-  visit, and 8am–4pm hours. There are no ratings, awards or "years of experience."
+- The page uses the clinic's information for provider count, services and hours. Published fees follow the Jane booking catalog.
 - Provider portraits are the clinic's real photos, never stock. Testimonials are sample text, labelled as such, to be replaced with real reviews. There are no before/after or
   patient photos.
 - Every "Book" button goes to `https://avederm.janeapp.com`.

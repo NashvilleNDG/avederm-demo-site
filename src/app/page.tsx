@@ -7,7 +7,7 @@ import SunToday from "@/components/SunToday";
 import MapFacade from "@/components/MapFacade";
 import Footer from "@/components/Footer";
 import { EmailLink, PhoneLink, SocialLinks } from "@/components/Icons";
-import { FAQ, SITE } from "@/lib/site";
+import { FAQ, NEW_PATIENT_VISIT, SERVICES, SITE, serviceLabel } from "@/lib/site";
 
 const Arrow = () => (
   <span className="btn-arrow" aria-hidden="true">
@@ -86,7 +86,7 @@ const PILLARS = [
   ["Time", "Unhurried visits and careful assessment, so nothing important is rushed."],
   ["Intention", "A physician-led practice built on lasting relationships, grounded in trust and care."],
   ["Education", "You leave understanding your skin, your options and the reasoning behind them."],
-  ["Direct-pay", "No insurance billing. Every price is listed openly, before you book."],
+  ["Direct-pay", "No insurance billing. See booking prices in Jane or call to confirm your fee."],
 ];
 
 const MARQUEE = [
@@ -186,7 +186,7 @@ export default function Home() {
               <ul className="hero-chips" aria-label="At a glance">
                 <li>Physician-led</li>
                 <li>Direct-pay</li>
-                <li>Every price listed</li>
+                <li>Transparent pricing</li>
               </ul>
             </div>
           </div>
@@ -272,16 +272,16 @@ export default function Home() {
               </dd>
             </div>
             <div>
-              <dt>Services, every price listed</dt>
+              <dt>Listed services</dt>
               <dd>
-                <span data-count="21">21</span>
+                <span data-count={SERVICES.length}>{SERVICES.length}</span>
               </dd>
             </div>
             <div>
               <dt>New patient comprehensive visit</dt>
               <dd>
                 <small>$</small>
-                <span data-count="225">225</span>
+                <span data-count={NEW_PATIENT_VISIT.price}>{NEW_PATIENT_VISIT.price}</span>
               </dd>
             </div>
             <div>
@@ -310,7 +310,7 @@ export default function Home() {
               <a href="#services" data-tab="medical">
                 <Image src="/images/skin-check-magnifier.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" quality={70} />
                 <span className="bn-copy">
-                  <span className="bn-k">Total body skin exam · $175</span>
+                  <span className="bn-k">Total body skin exam · {serviceLabel("Total body skin exam")}</span>
                   <span className="bn-t">
                     Keep an eye on <em>a changing mole</em>
                   </span>
@@ -321,7 +321,7 @@ export default function Home() {
               <a href="#services" data-tab="acne">
                 <Image src="/images/skin-natural-portrait.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" quality={70} />
                 <span className="bn-copy">
-                  <span className="bn-k">Acne consultation · $175</span>
+                  <span className="bn-k">Acne consultation · {serviceLabel("Acne consultation")}</span>
                   <span className="bn-t">
                     Get ahead of <em>stubborn acne</em>
                   </span>
@@ -331,7 +331,7 @@ export default function Home() {
             <li className="bn bn--c bn--text" data-reveal="fade">
               <a href="#services" data-tab="hair">
                 <span className="bn-copy">
-                  <span className="bn-k">Hair loss evaluation · $200</span>
+                  <span className="bn-k">Hair loss evaluation · {serviceLabel("Hair loss evaluation")}</span>
                   <span className="bn-t">
                     Understand <em>thinning hair</em>
                   </span>
@@ -345,7 +345,7 @@ export default function Home() {
               <a href="#services" data-tab="cosmetic">
                 <Image src="/images/cosmetic-portrait-warm.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 25vw" quality={70} />
                 <span className="bn-copy">
-                  <span className="bn-k">Cosmetic consultation · $150</span>
+                  <span className="bn-k">Cosmetic consultation · {serviceLabel("Cosmetic consultation")}</span>
                   <span className="bn-t">
                     Soften <em>fine lines</em>, gently
                   </span>
@@ -355,7 +355,7 @@ export default function Home() {
             <li className="bn bn--e bn--text bn--gold" data-reveal="fade">
               <a href="#services" data-tab="hair">
                 <span className="bn-copy">
-                  <span className="bn-k">Scalp conditions · $175</span>
+                  <span className="bn-k">Scalp conditions · {serviceLabel("Scalp conditions")}</span>
                   <span className="bn-t">
                     Calm <em>an itchy, flaky scalp</em>
                   </span>
@@ -389,7 +389,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="lead" data-reveal="fade">
-              Every service and its price, listed in full. No surprise bills and no insurance paperwork, just a clear
+              See available prices and which fees to confirm with the clinic. No insurance paperwork, just a clear
               conversation about what you need.
             </p>
           </div>
@@ -512,7 +512,7 @@ export default function Home() {
                 <li>Cover up with clothing, a hat and sunglasses</li>
                 <li>Use a broad-spectrum sunscreen every day</li>
                 <li>
-                  Book a total body skin exam <span className="price">$175</span>
+                  Book a total body skin exam <span className="price">{serviceLabel("Total body skin exam")}</span>
                 </li>
               </ul>
               <Book label="Book a skin exam" variant="dark" />

@@ -64,7 +64,7 @@ export default function Services() {
           ))}
         </div>
         <p className="svc-note">
-          <strong>Direct-pay, no insurance billing.</strong> The price you see is the price you pay. You may submit receipts
+          <strong>Direct-pay, no insurance billing.</strong> Listed fees follow Jane. Call us for services marked “Call to confirm.” You may submit receipts
           to your insurer for possible out-of-network reimbursement; it depends on your plan and is not guaranteed.
         </p>
       </div>

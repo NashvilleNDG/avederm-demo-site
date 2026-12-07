@@ -65,7 +65,7 @@ export default function ClinicChat() {
           <button type="button" className={styles.close} aria-label="Close chat" onClick={close}>×</button>
         </header>
         <div className={styles.body}>
-          <p className={styles.intro}>Ask about appointments, hours, or pricing. Please keep personal and medical details out of chat.</p>
+          <p className={styles.intro}>Ask about Avenue Dermatology’s appointments, hours, services, or pricing. Please keep personal and medical details out of chat.</p>
           <div className={styles.prompts} aria-label="Suggested questions" role="group">
             {chatPrompts.map((prompt) => (
               <button key={prompt} type="button" onClick={() => ask(prompt)}>{prompt}</button>
