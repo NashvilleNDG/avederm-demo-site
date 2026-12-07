@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SITE, CHANNELS } from "@/lib/site";
+import ClinicChat from "@/components/ClinicChat";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -177,6 +178,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
+        <ClinicChat />
       </body>
     </html>
   );
